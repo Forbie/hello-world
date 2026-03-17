@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Megleroversikt — Hvem treffer prisnivået?</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.2/dist/chart.umd.min.js"></script>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <h1>Megleroversikt</h1>
+      <p class="subtitle">Hvem priser boligen nærmest salgsprisen?</p>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- Summary cards -->
+    <section class="summary-cards" id="summary-cards">
+      <div class="card">
+        <span class="card-value" id="total-listings">–</span>
+        <span class="card-label">Solgte boliger</span>
+      </div>
+      <div class="card">
+        <span class="card-value" id="avg-delta">–</span>
+        <span class="card-label">Snitt avvik marked</span>
+      </div>
+      <div class="card">
+        <span class="card-value" id="agent-count">–</span>
+        <span class="card-label">Meglere</span>
+      </div>
+      <div class="card">
+        <span class="card-value" id="agency-count">–</span>
+        <span class="card-label">Meglerforetak</span>
+      </div>
+    </section>
+
+    <!-- Chart -->
+    <section class="chart-section">
+      <h2>Topp 10 — Mest nøyaktige meglere</h2>
+      <p class="chart-description">
+        Lavest avvik mellom prisantydning og faktisk salgspris (absolutt snitt %).
+      </p>
+      <div class="chart-wrapper">
+        <canvas id="agentChart"></canvas>
+      </div>
+    </section>
+
+    <!-- Agent table -->
+    <section class="table-section">
+      <div class="table-header">
+        <h2>Alle meglere</h2>
+        <div class="controls">
+          <input type="text" id="search-input" placeholder="Søk megler eller foretak…" />
+          <button id="seed-btn" class="btn-secondary">Last demo-data</button>
+          <button id="scrape-btn" class="btn-primary">Hent ny data</button>
+        </div>
+      </div>
+
+      <div class="table-scroll">
+        <table id="agent-table">
+          <thead>
+            <tr>
+              <th class="rank-col">#</th>
+              <th data-col="agent_name" class="sortable">Megler <span class="sort-icon">↕</span></th>
+              <th data-col="agency_name" class="sortable">Foretak <span class="sort-icon">↕</span></th>
+              <th data-col="listing_count" class="sortable num-col">Eiendommer <span class="sort-icon">↕</span></th>
+              <th data-col="avg_delta" class="sortable num-col">Snitt avvik % <span class="sort-icon">↕</span></th>
+              <th data-col="accuracy_score" class="sortable num-col">Nøyaktighet ↕</th>
+              <th class="num-col">Spenn</th>
+            </tr>
+          </thead>
+          <tbody id="agent-tbody">
+            <tr><td colspan="7" class="loading">Laster…</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Recent listings -->
+    <section class="listings-section">
+      <h2>Siste salg</h2>
+      <div class="table-scroll">
+        <table id="listings-table">
+          <thead>
+            <tr>
+              <th>Adresse</th>
+              <th>Kommune</th>
+              <th class="num-col">Prisantydning</th>
+              <th class="num-col">Salgspris</th>
+              <th class="num-col">Avvik %</th>
+              <th>Megler</th>
+              <th>Foretak</th>
+            </tr>
+          </thead>
+          <tbody id="listings-tbody">
+            <tr><td colspan="7" class="loading">Laster…</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>
+        Data hentet fra <strong>Finn.no</strong> (solgte boliger).
+        Kun for forsknings- og informasjonsformål.
+        <br />
+        Avvik = <code>(salgspris − prisantydning) / prisantydning × 100</code>.
+        Positivt avvik betyr solgt over prisantydning.
+      </p>
+    </div>
+  </footer>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
